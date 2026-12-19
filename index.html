@@ -111,6 +111,8 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .upd-body{flex:1;min-width:0;font-size:.92rem}
 .upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--ac)}.upd-top span{color:var(--mu);font-size:.8rem}
 .upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
+.dl:hover{border-color:var(--ac);text-decoration:underline}.dl svg{width:24px;height:22px;flex:none}
 </style></head><body><div class="w">
 
 <div class="tb">
@@ -141,6 +143,10 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <button class="btn full" id="goRand" data-i="goRand"></button></div>
 <label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
 </section>
+<!-- ===== PDF LINK: Google Drive havolasini quyidagi href="" ichiga yozing (bo‘sh bo‘lsa tugma ko‘rinmaydi) ===== -->
+<a class="dl" id="pdfLink" href="https://drive.google.com/file/d/1X6abSuhdPrz3yqe0usQr4M2sbrAHD-JY/view?usp=sharing" target="_blank" rel="noopener">
+<svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+<span data-i="pdfDl"></span></a>
 
 <section id="quiz" hidden="">
 <div class="top"><span id="mode"></span><span id="pos"></span></div>
@@ -276,7 +282,7 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{title:'Final Exam',bankNo:'Question {0} in the bank',subtitle:'Amaliy rus tili · Practical Russian · 1st-year final test · {0} questions',
+en:{title:'Final Exam',pdfDl:'Download the answer bank as PDF',bankNo:'Question {0} in the bank',subtitle:'Amaliy rus tili · Practical Russian · 1st-year final test · {0} questions',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
@@ -302,7 +308,7 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-ru:{title:'Итоговый экзамен',bankNo:'Вопрос {0} в банке',subtitle:'Amaliy rus tili · Практический русский язык · итоговый тест, 1 курс · вопросов: {0}',
+ru:{title:'Итоговый экзамен',pdfDl:'Скачать банк ответов в формате PDF',bankNo:'Вопрос {0} в банке',subtitle:'Amaliy rus tili · Практический русский язык · итоговый тест, 1 курс · вопросов: {0}',
 modeA:'Режим A: Полный тест',modeAd:'Все вопросы в исходном порядке.',goFull:'Начать полный тест',
 modeB:'Режим B: Случайный тест',modeBd:'Выберите количество вопросов. Умный подбор: вопросы, которые вы ещё не решали или в которых ошибались, попадаются чаще, а вопросы из последних тестов — реже.',range:'вопросов (1–{0})',goRand:'Начать случайный тест',
 instant:'Показывать правильный ответ сразу после каждого вопроса',errCount:'Введите целое число от 1 до {0}.',
@@ -346,7 +352,7 @@ $('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si
 
 /* ---------- Navigation ---------- */
 const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
- ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;
+ ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start'||!$('pdfLink').getAttribute('href');
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
  $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
  const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;
