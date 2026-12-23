@@ -145,6 +145,9 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .tag.mod{background:var(--nos);color:var(--no)}.tag.nw{background:var(--oks);color:var(--ok)}
 
 .ib.lg{width:auto;padding:0 12px;gap:6px;font-weight:700;font-size:.8rem}.ib.lg svg{width:18px;height:18px}
+.home{margin-right:auto;text-decoration:none}
+@media(max-width:620px){.ib.lg.home{width:42px;padding:0}.home span{display:none}}
+@media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
 .upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .upd-body{flex:1;min-width:0;font-size:.92rem}
@@ -190,6 +193,7 @@ a.btn{text-decoration:none}
 </style></head><body><div class="w">
 
 <div class="tb">
+<a class="ib lg home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg><span data-i="allSubj"></span></a>
 <button class="ib lg" id="bLang" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lgTxt"></span></button>
 <button class="ib" id="bProfile" data-al="aProfile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path><path d="m8 17-5-5 5-5"></path><path d="M3 12h12"></path></svg></button>
 <button class="ib" id="bSearch" data-al="aSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
@@ -360,7 +364,7 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{yQuit:'Quit',yDel:'Delete',yClear:'Clear',yGo:'Continue',yRetake:'Retake',okBtn:'OK',title:'Final Exam',pdfDl:'Download the answer bank as PDF',bankNo:'Question {0} in the bank',subtitle:'Amaliy rus tili · Practical Russian · 1st-year final test · {0} questions',
+en:{allSubj:'All subjects',yQuit:'Quit',yDel:'Delete',yClear:'Clear',yGo:'Continue',yRetake:'Retake',okBtn:'OK',title:'Final Exam',pdfDl:'Download the answer bank as PDF',bankNo:'Question {0} in the bank',subtitle:'Amaliy rus tili · Practical Russian · 1st-year final test · {0} questions',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
@@ -386,7 +390,7 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-ru:{yQuit:'Выйти',yDel:'Удалить',yClear:'Очистить',yGo:'Продолжить',yRetake:'Пройти заново',okBtn:'OK',title:'Итоговый экзамен',pdfDl:'Скачать банк ответов в формате PDF',bankNo:'Вопрос {0} в банке',subtitle:'Amaliy rus tili · Практический русский язык · итоговый тест, 1 курс · вопросов: {0}',
+ru:{allSubj:'Все предметы',yQuit:'Выйти',yDel:'Удалить',yClear:'Очистить',yGo:'Продолжить',yRetake:'Пройти заново',okBtn:'OK',title:'Итоговый экзамен',pdfDl:'Скачать банк ответов в формате PDF',bankNo:'Вопрос {0} в банке',subtitle:'Amaliy rus tili · Практический русский язык · итоговый тест, 1 курс · вопросов: {0}',
 modeA:'Режим A: Полный тест',modeAd:'Все вопросы в исходном порядке.',goFull:'Начать полный тест',
 modeB:'Режим B: Случайный тест',modeBd:'Выберите количество вопросов. Умный подбор: вопросы, которые вы ещё не решали или в которых ошибались, попадаются чаще, а вопросы из последних тестов — реже.',range:'вопросов (1–{0})',goRand:'Начать случайный тест',
 instant:'Показывать правильный ответ сразу после каждого вопроса',errCount:'Введите целое число от 1 до {0}.',
@@ -433,7 +437,7 @@ const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
  ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start'||!$('pdfLink').getAttribute('href');
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
  $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
- const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;
+ const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;$('bHome').hidden=lock&&id!=='setup';
  if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
 /* crypto-strength random number in (0,1) */
 const rand=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return(a[0]+1)/4294967297}catch(e){return Math.random()||1e-9}};
