@@ -1,0 +1,37 @@
+{
+ "id": "/practical-russian-language-final/",
+ "name": "Amaliy rus tili",
+ "short_name": "Rus tili",
+ "lang": "uz",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "theme_color": "#d1273f",
+ "background_color": "#ffc3c9",
+ "icons": [
+  {
+   "src": "icons/bayram-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/bayram-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/bayram-mask-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/bayram-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
